@@ -1,7 +1,127 @@
 <!DOCTYPE html>
-<html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Godnat Historier - Magiske Eventyr til Dit Barn</title>
+    <meta name="description" content="Generer personlige godnathistorier hvor dit barn er hovedpersonen. Med smukke animationer og magiske eventyr.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
 <body>
-<h1>Hello World!</h1>
-<p>I'm hosted with GitHub Pages.</p>
+    <!-- Animated night sky background -->
+    <div class="night-sky" id="nightSky">
+        <div class="moon"></div>
+        <div class="moon-glow"></div>
+    </div>
+
+    <!-- Landing / Form Section -->
+    <main class="container" id="formSection">
+        <header class="header">
+            <div class="logo-icon">&#9790;</div>
+            <h1>Godnat Historier</h1>
+            <p class="subtitle">Magiske eventyr hvor dit barn er helten</p>
+        </header>
+
+        <form class="story-form" id="storyForm">
+            <div class="form-group">
+                <label for="childName">Barnets navn</label>
+                <input type="text" id="childName" placeholder="Skriv barnets navn..." required autocomplete="off">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="childAge">Alder</label>
+                    <div class="age-selector">
+                        <button type="button" class="age-btn" onclick="adjustAge(-1)">&#8722;</button>
+                        <input type="number" id="childAge" value="5" min="2" max="12" readonly>
+                        <span class="age-label">&aring;r</span>
+                        <button type="button" class="age-btn" onclick="adjustAge(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>K&oslash;n</label>
+                    <div class="gender-selector">
+                        <button type="button" class="gender-btn active" data-gender="dreng" onclick="selectGender(this)">Dreng</button>
+                        <button type="button" class="gender-btn" data-gender="pige" onclick="selectGender(this)">Pige</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>V&aelig;lg et eventyr</label>
+                <div class="theme-grid">
+                    <button type="button" class="theme-card active" data-theme="forest" onclick="selectTheme(this)">
+                        <span class="theme-icon">&#127794;</span>
+                        <span class="theme-name">Den Fortryllede Skov</span>
+                    </button>
+                    <button type="button" class="theme-card" data-theme="space" onclick="selectTheme(this)">
+                        <span class="theme-icon">&#128640;</span>
+                        <span class="theme-name">Rumrejsen</span>
+                    </button>
+                    <button type="button" class="theme-card" data-theme="ocean" onclick="selectTheme(this)">
+                        <span class="theme-icon">&#129416;</span>
+                        <span class="theme-name">Under Havet</span>
+                    </button>
+                    <button type="button" class="theme-card" data-theme="dragon" onclick="selectTheme(this)">
+                        <span class="theme-icon">&#128009;</span>
+                        <span class="theme-name">Dragen og Ridderen</span>
+                    </button>
+                    <button type="button" class="theme-card" data-theme="fairy" onclick="selectTheme(this)">
+                        <span class="theme-icon">&#129498;</span>
+                        <span class="theme-name">Feland</span>
+                    </button>
+                    <button type="button" class="theme-card" data-theme="dinosaur" onclick="selectTheme(this)">
+                        <span class="theme-icon">&#129430;</span>
+                        <span class="theme-name">Dinosaur Eventyr</span>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="generate-btn" id="generateBtn">
+                <span class="btn-text">Lav min godnathistorie</span>
+                <span class="btn-icon">&#10024;</span>
+            </button>
+        </form>
+    </main>
+
+    <!-- Story Display Section -->
+    <section class="story-section hidden" id="storySection">
+        <!-- Animated scene illustration -->
+        <div class="scene-container" id="sceneContainer">
+            <!-- Scenes are injected by JS -->
+        </div>
+
+        <div class="story-content">
+            <h2 class="story-title" id="storyTitle"></h2>
+            <div class="story-text" id="storyText"></div>
+
+            <div class="story-actions">
+                <button class="action-btn secondary" onclick="goBack()">
+                    <span>&#8592;</span> Ny historie
+                </button>
+                <button class="action-btn primary" onclick="generateNewVariant()">
+                    <span>&#10024;</span> Ny variant
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-moon">&#9790;</div>
+            <p class="loading-text">Tr&aelig;erne hvisker... Stjernerne samler sig...</p>
+            <div class="loading-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/stories.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
